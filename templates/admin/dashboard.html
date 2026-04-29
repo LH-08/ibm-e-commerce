@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Admin Dashboard</h1>
+
+<div class="grid md:grid-cols-4 gap-4 mb-6">
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Users</p>
+    <p class="text-2xl font-bold">{{ user_count }}</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Shopkeepers</p>
+    <p class="text-2xl font-bold">{{ shop_count }}</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Products</p>
+    <p class="text-2xl font-bold">{{ product_count }}</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Pending Approval</p>
+    <p class="text-2xl font-bold">{{ pending_count }}</p>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-3">
+  <a href="{{ url_for('admin_users') }}" class="bg-blue-600 text-white px-4 py-2 rounded">View Users</a>
+  <a href="{{ url_for('admin_shops') }}" class="bg-purple-600 text-white px-4 py-2 rounded">View Shopkeepers</a>
+  <a href="{{ url_for('admin_products') }}" class="bg-green-600 text-white px-4 py-2 rounded">Manage Products</a>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-bold">Shopkeeper Dashboard</h1>
+  <a href="{{ url_for('add_product') }}" class="bg-blue-600 text-white px-4 py-2 rounded">Add Product</a>
+</div>
+
+{% if products %}
+  <div class="bg-white rounded shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="text-left p-3">ID</th>
+          <th class="text-left p-3">Name</th>
+          <th class="text-left p-3">Price</th>
+          <th class="text-left p-3">Description</th>
+          <th class="text-left p-3">Stock</th>
+          <th class="text-left p-3">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr class="border-t">
+            <td class="p-3">{{ product.id }}</td>
+            <td class="p-3">{{ product.name }}</td>
+            <td class="p-3">₹ {{ '%.2f'|format(product.price) }}</td>
+            <td class="p-3">{{ product.description }}</td>
+            <td class="p-3">
+              {% if (product.quantity or 0)|int > 0 %}
+                <span class="text-green-700 font-medium">{{ (product.quantity or 0)|int }}</span>
+              {% else %}
+                <span class="text-red-600 font-medium">Out of Stock</span>
+              {% endif %}
+            </td>
+            <td class="p-3">
+              {% if product.status == 'approved' %}
+                <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-sm">Approved</span>
+              {% elif product.status == 'rejected' %}
+                <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm">Rejected</span>
+              {% else %}
+                <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-sm">Pending</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-gray-600">You have not added any products yet.</p>
+{% endif %}
+{% endblock %}

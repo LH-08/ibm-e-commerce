@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">My Orders</h1>
+
+{% if orders %}
+  <div class="bg-white rounded shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="text-left p-3">Order ID</th>
+          <th class="text-left p-3">Product</th>
+          <th class="text-left p-3">Quantity</th>
+          <th class="text-left p-3">Price</th>
+          <th class="text-left p-3">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr class="border-t">
+            <td class="p-3">{{ order.id }}</td>
+            <td class="p-3">{{ order.product_name }}</td>
+            <td class="p-3">{{ order.quantity }}</td>
+            <td class="p-3">₹ {{ '%.2f'|format(order.price) }}</td>
+            <td class="p-3">₹ {{ '%.2f'|format(order.price * order.quantity) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-gray-600">You have not placed any orders yet.</p>
+{% endif %}
+{% endblock %}

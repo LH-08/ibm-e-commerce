@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">All Shopkeepers</h1>
+
+<div class="bg-white rounded shadow overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="text-left p-3">ID</th>
+        <th class="text-left p-3">Username</th>
+        <th class="text-left p-3">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for shop in shops %}
+        <tr class="border-t">
+          <td class="p-3">{{ shop.id }}</td>
+          <td class="p-3">{{ shop.username }}</td>
+          <td class="p-3">{{ shop.role }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="3" class="p-3 text-gray-500">No shopkeepers found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
